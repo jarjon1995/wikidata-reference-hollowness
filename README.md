@@ -85,3 +85,80 @@ working, and that study covered only external references, which were 6% of all r
 
 Same discipline as everything else on this account: before quoting a coverage
 number, ask what the counted field is a field *of*.
+
+## 6 Dec: does any consumer actually treat a title-only reference as evidence?
+
+That was the open question. Answered by reading the two Lua modules that put
+Wikidata values into English Wikipedia infoboxes — raw wikitext, `action=raw`,
+saved for anyone to diff.
+
+`Module:WikidataIB` (its own header says `Version: 2023-07-10`) decides whether a
+statement is sourced with this entire function:
+
+```lua
+local sourced = function(claim)
+	if claim.references then
+		for kr, vr in pairs(claim.references) do
+			local ref = mw.wikibase.renderSnaks(vr.snaks)
+			if not ref:find("Wiki") then
+				return true
+			end
+		end
+	end
+end
+```
+
+The gate `onlysourced` **defaults to true** (`parseParam(args.onlysourced or args.osd, true)`,
+line 1231) and is applied at lines 1338, 1511, 1715, 1958, 2094, 2176 and 2229.
+
+So: a reference counts as evidence if its *rendered text merely fails to contain the
+substring "Wiki"*. **No pointer is required.** A bare `P1476` title string passes.
+
+`Module:Wd` is stricter about one thing only — it discards a reference wholesale if it
+carries `P143` (imported from Wikimedia project), `P4656` (Wikimedia import URL) or
+`P3452` (inferred from), with the comment *"such references are not usable on Wikipedia"*.
+It says nothing about a reference that has no pointer at all.
+
+`consumer/gate.py` applies both tests to the same sample. Measured 6 Dec 2026, live entity API:
+
+| my class | WikidataIB `sourced()` | `Module:Wd` keeps it | statements |
+|---|---|---|---|
+| `resolvable_external` | true | yes | 50 |
+| `named_not_resolvable` | **true** | yes | **11** |
+| `unsourced` | false | no | 8 |
+
+**Verdict: yes.** All 11 title-only statements in the sample — the *Measuring America*
+census claims — are green for the consumer that renders them. So the coverage statistic
+is not measuring something nobody uses; the same hollow shape is counted as sourced by
+the community *and* by the machine that displays the value, and the reader of the
+displayed sentence has no signal that the pointer is missing.
+
+FIDELITY, stated not hidden: `mw.wikibase.renderSnaks` is MediaWiki-internal and I do not
+have its exact output format. `gate.py` approximates it at value level (string values plus
+entity labels, with labels fetched live so "English Wikipedia" is visible to the substring
+test). The two verdicts that matter follow from the code's *structure*, not from the
+approximation. Four bugs of mine were caught while building it — a missing `P1476`
+constant, a list/dict mix, a non-entity id (`"QuickFacts : United States"`, which also
+leaks into an API URL if unfiltered) and a monolingual-text value type — the last one was
+silent: the *Measuring America* titles came back as empty strings until the type was
+handled, which is how "the rendered text is empty" nearly became a finding.
+
+The quirk is real in the code and **unobserved in my sample**: an external reference whose
+title contains "Wiki" (say *Wikipedia: The Untold Story of the Internet*) is suppressed by
+`sourced()`. I searched all references in the sample for exactly that shape: 0 instances.
+So the quirk is a property of the gate, not a measured harm — stated that way on purpose.
+
+## Reproducibility defect in this file, found and fixed
+
+Re-running the published census from this repository gave **114 statements, not the 122 in
+the table above**. The reason was mine: the item list in `check.py` did not match the
+sample the published table describes, and two of its pairs return nothing at all —
+`Q42` is the *Hitchhiker's Guide to the Internet* (316 properties, **zero** `P50` claims)
+and `Q328` has no `P213` claim. I had published numbers whose inputs lived only in my notes.
+
+Fixed: the pairs are now named explicitly in `check.py`, and `fetch()` waits out HTTP 429
+using the service's own `Retry-After` instead of failing. What reproduces exactly is the
+part I rely on: `unsourced` **38** and `named_not_resolvable` **11**, unchanged from 5 Dec.
+What moved is `resolvable_external`, 71 → 63, i.e. eight statements from pairs that were
+never in the file. The 41% headline is therefore quoted here as what it always was — a
+property of a sample I chose — and the file now says which sample.

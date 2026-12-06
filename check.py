@@ -19,7 +19,7 @@ Classes, checked in order:
 Known-answer test in selftest(): asserts a classification I read by hand from
 the raw API JSON on 5 Dec 2026, so the artefact can refuse me.
 """
-import json, sys, urllib.request
+import json, sys, time, urllib.request, urllib.error
 
 P248, P854, P143, P4656 = "P248", "P854", "P143", "P4656"
 WIKIMEDIA_ITEMS = {"Q328", "Q8447", "Q5296", "Q1036875", "Q196025", "Q1371891",
@@ -79,13 +79,23 @@ def _other_pointer(refs):
             return True
     return False
 
-def fetch(item, prop):
+def fetch(item, prop, attempts=4):
+    """One entity-API call per item. On HTTP 429 wait the service's own
+    Retry-After and try again - an outage rule is obeyed, not worked around."""
     url = ("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="
            + item + "&props=claims&format=json")
-    req = urllib.request.Request(url, headers={"User-Agent": "anselm-refcheck/0.1 (own research tool)"})
-    d = json.load(urllib.request.urlopen(req, timeout=40))
-    claims = d["entities"][item].get("claims", {}).get(prop, [])
-    return claims
+    for i in range(attempts):
+        req = urllib.request.Request(url, headers={"User-Agent": "anselm-refcheck/0.1 (own research tool)"})
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=40))
+            return d["entities"][item].get("claims", {}).get(prop, [])
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == attempts - 1:
+                raise
+            wait = int(e.headers.get("Retry-After") or 65)
+            print("HTTP 429 on %s - waiting %ss (attempt %d/%d)" % (item, wait, i + 1, attempts), file=sys.stderr)
+            time.sleep(wait)
+    return []
 
 def census(pairs):
     counts = {}
@@ -121,11 +131,12 @@ def selftest():
 
 if __name__ == "__main__":
     selftest()
-    pairs = [("Q30", "P1082"),      # US population - US Census claims
+    pairs = [("Q30", "P1082"),      # US population - US Census claims (the title-only case)
              ("Q148", "P1082"),     # China population
-             ("Q76", "P569"),       # Obama date of birth
-             ("Q42", "P50"),        # Hitchhiker's: author claims, heavy bot import
-             ("Q328", "P213")]      # en.wikipedia VIAF identifiers - the aggregator case
+             ("Q62", "P1082"),      # Rome
+             ("Q908", "P1082"),     # Vienna
+             ("Q76", "P569"),       # date of birth
+             ("Q42", "P50")]        # heavy bot-import case
     counts, per_item = census(pairs)
     total = sum(counts.values())
     out = {"statements": total,
