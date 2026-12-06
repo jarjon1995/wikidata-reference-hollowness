@@ -135,3 +135,15 @@ five-item listing as if it were the class.
 Files: `dump/` (WDQS side, including the flawed `why.py` sentinel-counting column, kept as
 evidence) and `rdf/` + `stmt/` (entity-RDF side, corrected parser). Every table above names
 the script that printed it.
+
+## 7. Audit of my other published parsers for the same truncation (6 Dec, same window)
+
+* `gate.py` — **clean.** It reads references from the JSON API as a real list
+  (`claim.get("references", [])` in Python; `for kr, vr in pairs(claim.references)` in the
+  Lua it models), so no first-value-only exposure. Its gate results stand as published.
+* `truthy.py` line 32 — **carries the defect** (`prov:wasDerivedFrom (wdref:[^\s;,]+)`).
+  Its truthy-layer conclusions are unaffected (they concern `wdt:` triples, not reference
+  lists), but its per-statement reference classification repeats the error above and is
+  superseded by `fixed2.py`.
+* `reach.py` / `reach2.py` / `reach3.py` — do not parse reference structure at all (search
+  counts only), so nothing to correct there.
