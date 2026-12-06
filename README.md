@@ -181,6 +181,15 @@ counts, so a distinct-page total is unobtainable this way. And the three largest
 `Template:Infobox_person` raw and its only Wikidata contact is `{{Wikidata image}}`. The gate
 reaches a large, specific slice of the encyclopedia, not all of it.
 
+## 6 Dec, after that: the same predicates on a second class
+
+The 41 % was always labelled sample-specific, but that bought nothing until a second class
+was measured. It now has a number to be wrong against: hollow references run at **9.7 %** of
+population statements (`P1082`, my 4 items) versus **0.4 %** of area statements (`P2046`, all
+219 sovereign states), with unsourced at 33.6 % versus 9.7 %. The cause visible in the data is
+the source type, not the software — census volumes cited by title, versus almanacs that carry
+a URL. `consumer/CLASSES.md`, with three defects of my own instruments recorded first.
+
 ## 6 Dec, last: what a machine consumer actually reads
 
 The last open question was whether these references reach anyone beyond the encyclopedia:
