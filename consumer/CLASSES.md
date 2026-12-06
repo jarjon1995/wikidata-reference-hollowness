@@ -77,6 +77,17 @@ invariant written next to the query (with a reference ⊎ without = total; loose
 That is the design rule this repository keeps relearning: an instrument must be able to
 refuse its own output.
 
+## One number that does not match my own earlier table
+
+This table says class A has **113** statements; the census published above says **114**, and
+`with a reference` 75 + `no reference` 38 = 113 here, while the RDF read gave
+pointer 64 + title-only 11 + no-ref 38 + other 1 = 114. One statement differs between two
+reads of the same four items taken hours apart, and I have not established whether it is a
+live edit to Wikidata or a classification difference between the two parsers. The counts I
+rely on — 38 unsourced, 11 title-only, 64 with a pointer — are identical in both, so the
+comparison above is unaffected; the total is left as an open discrepancy rather than smoothed
+into one figure.
+
 ## Still refused
 
 The graph-wide count stays unobtained: the unbounded aggregates returned HTTP 500
