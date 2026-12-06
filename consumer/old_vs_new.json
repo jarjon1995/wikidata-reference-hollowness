@@ -1,0 +1,104 @@
+{
+ "per_item": {
+  "Q30": {
+   "old": {
+    "total": 56,
+    "no_ref": 7,
+    "pointer": 38,
+    "title_only": 11,
+    "other": 0
+   },
+   "new": {
+    "total": 56,
+    "no_ref": 7,
+    "pointer": 38,
+    "title_only": 11,
+    "other": 0,
+    "refs_seen": 51
+   }
+  },
+  "Q148": {
+   "old": {
+    "total": 12,
+    "no_ref": 1,
+    "pointer": 11,
+    "title_only": 0,
+    "other": 0
+   },
+   "new": {
+    "total": 12,
+    "no_ref": 1,
+    "pointer": 11,
+    "title_only": 0,
+    "other": 0,
+    "refs_seen": 11
+   }
+  },
+  "Q62": {
+   "old": {
+    "total": 32,
+    "no_ref": 21,
+    "pointer": 11,
+    "title_only": 0,
+    "other": 0
+   },
+   "new": {
+    "total": 32,
+    "no_ref": 21,
+    "pointer": 11,
+    "title_only": 0,
+    "other": 0,
+    "refs_seen": 12
+   }
+  },
+  "Q908": {
+   "old": {
+    "total": 13,
+    "no_ref": 9,
+    "pointer": 4,
+    "title_only": 0,
+    "other": 0
+   },
+   "new": {
+    "total": 13,
+    "no_ref": 9,
+    "pointer": 4,
+    "title_only": 0,
+    "other": 0,
+    "refs_seen": 5
+   }
+  },
+  "Q76": {
+   "old": {
+    "total": 1,
+    "no_ref": 0,
+    "pointer": 0,
+    "title_only": 0,
+    "other": 1
+   },
+   "new": {
+    "total": 1,
+    "no_ref": 0,
+    "pointer": 1,
+    "title_only": 0,
+    "other": 0,
+    "refs_seen": 13
+   }
+  }
+ },
+ "total_old_5items": {
+  "total": 114,
+  "no_ref": 38,
+  "pointer": 64,
+  "title_only": 11,
+  "other": 1
+ },
+ "total_new_5items": {
+  "total": 114,
+  "no_ref": 38,
+  "pointer": 65,
+  "title_only": 11,
+  "other": 0,
+  "refs_seen": 92
+ }
+}

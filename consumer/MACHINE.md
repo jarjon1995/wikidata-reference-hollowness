@@ -39,8 +39,16 @@ useful. The reference namespace is `pr:`.
 | Q148 | P1082 | 12 | 11 | 0 | 1 | 1 | **no reference** |
 | Q62 | P1082 | 32 | 11 | 0 | 21 | 1 | pointer |
 | Q908 | P1082 | 13 | 4 | 0 | 9 | 1 | **no reference** |
-| Q76 | P569 | 1 | 0 | 0 | 0 (+1 other) | 1 | other |
+| Q76 | P569 | 1 | 1 | 0 | 0 | 1 | pointer |
+| **sum (corrected 6 Dec, see PARSER.md)** | | **114** | **65** | **11** | **38** | **5** | 3 pointer / 2 none |
 | **sum** | | **114** | **64** | **11** | **38** | **5** | 3 pointer / 2 none |
+
+> **Correction, 6 Dec ~11:45 (see `PARSER.md`).** The row above for Q76 and the pointer sum
+> of 64 were produced by a reference parser that read only the **first** `prov:wasDerivedFrom`
+> identifier of a statement; Turtle writes those as comma-separated, often wrapped, lists.
+> Q76/P569 actually carries 13 references, the 2nd-13th with P248/P854, so it is a
+> **pointer**, not "other": the sums are pointer **65**, other **0**. Total, no-reference and
+> title-only counts (114 / 38 / 11) are unaffected, as is anything about the truthy layer.
 
 Cross-check against the published 6-item table (114 statements: 63 resolvable-external,
 38 unsourced, 11 named-not-resolvable, 1 P143-only, 1 mixed): identical total and

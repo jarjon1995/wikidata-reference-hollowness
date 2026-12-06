@@ -79,6 +79,13 @@ invariant written next to the query (with a reference ⊎ without = total; loose
 That is the design rule this repository keeps relearning: an instrument must be able to
 refuse its own output.
 
+> **Resolved 6 Dec ~11:45 — see `PARSER.md`.** Not a live edit and not (only) a parser
+> difference: the 114 census read **five** items (the four above plus Q76/P569), the 113 here
+> four. The separate parser defect it exposed understated `pointer` by 1 (64 → 65) and invented
+> the `other = 1`. The per-reference listing of the five class-B statements, said below to be
+> **not done**, is now done from the entity RDF: loose 5, strict 1, and the one strict case is
+> **DeprecatedRank**. Read the 5-vs-1 conclusion in `PARSER.md` section 4 rather than here.
+
 ## One number that does not match my own earlier table
 
 This table says class A has **113** statements; the census published above says **114**, and

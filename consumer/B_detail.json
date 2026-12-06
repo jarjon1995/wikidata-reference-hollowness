@@ -1,0 +1,110 @@
+[
+ {
+  "item": "Q159",
+  "stmt": "wds:Q159-7130f2c1-4f8b-6e28-5fa8-032b6092c597",
+  "rank": "NormalRank",
+  "refs": [
+   {
+    "ref": "46fe3e39",
+    "title": "Распределение земель Российской Федерации по ",
+    "pointer": [
+     "P854"
+    ]
+   },
+   {
+    "ref": "fdf272f1",
+    "title": "Без учёта спорных территорий: г. Севастополь ",
+    "pointer": []
+   }
+  ],
+  "n_ref": 2,
+  "n_title_only": 1,
+  "n_pointer": 1,
+  "strict": false
+ },
+ {
+  "item": "Q28",
+  "stmt": "wds:Q28-7d3e3efc-4123-ef56-7b23-8478ca12c77a",
+  "rank": "DeprecatedRank",
+  "refs": [
+   {
+    "ref": "e556880e",
+    "title": "Cartographia Világatlasz",
+    "pointer": []
+   }
+  ],
+  "n_ref": 1,
+  "n_title_only": 1,
+  "n_pointer": 0,
+  "strict": true
+ },
+ {
+  "item": "Q30",
+  "stmt": "wds:Q30-5FA0FEE8-9A0A-49ED-931C-133D5B8102D7",
+  "rank": "NormalRank",
+  "refs": [
+   {
+    "ref": "4a450d86",
+    "title": "Statistical Abstracts of the United States, 2",
+    "pointer": [
+     "P854"
+    ]
+   },
+   {
+    "ref": "2aeecba2",
+    "title": "Площадь с зависимыми территориями - 9 855 318",
+    "pointer": []
+   }
+  ],
+  "n_ref": 2,
+  "n_title_only": 1,
+  "n_pointer": 1,
+  "strict": false
+ },
+ {
+  "item": "Q414",
+  "stmt": "wds:Q414-668dceec-48d9-46d1-bac4-ebb36c4b4b12",
+  "rank": "NormalRank",
+  "refs": [
+   {
+    "ref": "4050e81e",
+    "title": "División Política, Superficie y Población. In",
+    "pointer": [
+     "P854"
+    ]
+   },
+   {
+    "ref": "40302645",
+    "title": "2 780 085 км² - материковая часть Аргентины; ",
+    "pointer": []
+   }
+  ],
+  "n_ref": 2,
+  "n_title_only": 1,
+  "n_pointer": 1,
+  "strict": false
+ },
+ {
+  "item": "Q668",
+  "stmt": "wds:Q668-a9fed68d-4ffe-0fa8-8635-8317013c62a9",
+  "rank": "NormalRank",
+  "refs": [
+   {
+    "ref": "1a84ca57",
+    "title": "The National Portal of India",
+    "pointer": [
+     "P854"
+    ]
+   },
+   {
+    "ref": "7573cbf9",
+    "title": "1 269 346 квадратных миль",
+    "pointer": []
+   }
+  ],
+  "n_ref": 2,
+  "n_title_only": 1,
+  "n_pointer": 1,
+  "strict": false
+ }
+]

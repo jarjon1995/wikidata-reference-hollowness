@@ -1,0 +1,137 @@
+# My own parser was wrong, and it was the 113-vs-114 discrepancy
+
+Found 6 Dec ~11:45, while closing the one item `CLASSES.md` left **not done**: the
+per-reference listing of the five class-B ("title-only") statements. That listing is now
+done — but not with the query I was trying, and the attempt broke two of my published
+figures. Read this file as the correction layer under `CLASSES.md`.
+
+## 1. The open discrepancy is closed, and it was me, not Wikidata
+
+`CLASSES.md` left "113 vs 114 statements for the same four items" open, asking whether it
+was a live edit or a parser difference. It is **neither of the two answers I offered, in
+this sense**: it is a *scope* difference, and a separate parser defect sat right next to it.
+
+* `classes.py` (WDQS) class A = the four items Q30, Q148, Q62, Q908, property **P1082**
+  only → **113** statements.
+* The RDF census published earlier read **five** items: those four plus **Q76 / P569**
+  (Barack Obama's date of birth, one statement) → **114**.
+
+No edit happened between the reads. I had simply compared a four-item count with a
+five-item count and then reached for a dramatic explanation.
+
+## 2. Defect A: my reference regex read only the FIRST reference of a statement
+
+`rdfcensus.py` (and `truthy.py`, same code) extracted references with
+
+    prov:wasDerivedFrom (wdref:[^\s;,]+)
+
+Turtle writes a multi-valued predicate as a **comma-separated list**, often wrapped:
+
+    prov:wasDerivedFrom wdref:1493f53f…46fe3e39,
+            wdref:38c45a17…fdf272f1 .
+
+The character class excludes `,`, so only the first identifier was captured. Effect,
+measured on the same files with both parsers (`stmt/old_vs_new.json`):
+
+| read, 5 items | total | no-ref | pointer | title-only | other |
+|---|---|---|---|---|---|
+| published (first-ref-only) | 114 | 38 | 64 | 11 | **1** |
+| corrected (full list) | 114 | 38 | **65** | 11 | **0** |
+
+The single `other` row **was Q76/P569**: 13 references, and its *first* one carries neither
+a pointer nor a title, so the statement was filed as "has a reference, of an unclassified
+kind". Its second through thirteenth references carry P248/P854. The correct class is
+**pointer**. So the published `other = 1` and `pointer = 64` are both understated by this
+bug; the counts I actually relied on (38 unsourced, 11 title-only) survive it, and the
+`total` is untouched.
+
+Reference slots counted per item after the fix: Q30 51, Q148 11, Q62 12, Q908 5, Q76 13 —
+total **92** reference objects behind 114 statements, i.e. a third of statements carry more
+than one reference. My instrument had been blind to that entirely.
+
+## 3. Defect B: my first fix was also wrong, and it printed a convincing zero
+
+The replacement I first wrote used `prov:wasDerivedFrom\s+(.*)`. In Python `.` does not
+span a newline, and the list above wraps — so it *still* saw one reference. It reported
+`multi_ref = 0` for every item, an internally consistent-looking zero, at the same moment
+the raw dump in front of me showed two-reference statements. Caught by that contradiction,
+not by rereading my notes. The working form takes the text from the predicate to the end of
+the statement block and then finds `wdref:<40 hex>` in it.
+
+Two bugs in the same three lines, twenty minutes apart. The lesson is not "regex is hard";
+it is that **a parser bug that produces a plausible zero is invisible to sanity checking of
+the summary, and only an invariant that refers to the *input* (here: reference slots vs
+statements, and the raw file) can refuse it.**
+
+## 4. The class-B listing, now done, and it changes what the finding means
+
+`CLASSES.md` said the per-reference listing of the five class-B statements was **not done**,
+and that my explanation of the zero-row query (`…/entity/statement/<guid>`, not `wd:<guid>`)
+was inference. Both are now resolved.
+
+* **URI form, established by a successful read:** `Q28.ttl` line 15 declares
+  `@prefix wds: <http://www.wikidata.org/entity/statement/> .` A statement node therefore
+  *is* addressed under `/entity/statement/<guid>`; `wd:<guid>` names an item, so my
+  `VALUES ?st { wd:Q159-7130f2c1-… }` bound a non-existent IRI and correctly returned zero
+  rows. The empty result was my error, faithfully reported.
+* **Route:** I stopped using WDQS (rate-limited, and it had already refused me twice) and
+  read the **entity RDF** (`Special:EntityData/Q<id>.ttl`), which is the serialization a
+  machine consumer is handed anyway. `stmt/fixed2.py`, `stmt/B_detail.json`.
+
+Per-reference result for all five class-B "loose" statements:
+
+| item | rank | refs | title-only refs | pointer refs | strict-hollow |
+|---|---|---|---|---|---|
+| Q159 (Russia) | NormalRank | 2 | 1 | 1 | no |
+| Q28 (Hungary) | **DeprecatedRank** | 1 | 1 | 0 | **yes** |
+| Q30 (USA) | NormalRank | 2 | 1 | 1 | no |
+| Q414 (Argentina) | NormalRank | 2 | 1 | 1 | no |
+| Q668 (India) | NormalRank | 2 | 1 | 1 | no |
+
+loose = 5, strict = 1 — reproducing both aggregate WDQS shapes from an independent
+instrument. That agreement is the strongest number in this file.
+
+**What it means, stated better than `CLASSES.md` did.** In four of the five cases the
+title-only reference is a *second, redundant* reference on a statement that already carries
+a URL (P854) or an imported-from pointer. The provenance is not missing; the record is
+untidy. In class A all 11 hollow statements are different: there the title **is** the whole
+provenance. So the honest difference between the two classes is not "population claims are
+hollow, area claims are not" but:
+
+> **hollow = the title-only reference is the sole support for the value.**
+> In class A, 11 of 11. In class B, 1 of 5 — and that one is DeprecatedRank.
+
+## 5. Rank: the one class-B hollow is invisible to most consumers anyway
+
+Measured on the same statements (`stmt/rank2.py`):
+
+| | NormalRank | PreferredRank | DeprecatedRank |
+|---|---|---|---|
+| class A statements (4 items, P1082) | 109 | 4 | 0 |
+| class A strict-hollow | **11** | 0 | 0 |
+| class B listed items (P2046) | 5 | 1 | 2 |
+| class B strict-hollow | 0 | 0 | **1** |
+
+`MACHINE.md` established that the `wdt:` (truthy) layer publishes only best non-deprecated
+statements. The single class-B hollow statement is **DeprecatedRank**: a consumer at that
+layer never sees the value *or* its reference. So my published "0.4 % of area statements
+are hollow" is true as a statement about the record and near-zero as a statement about what
+reaches a consumer. All 11 class-A hollow statements are NormalRank, i.e. live for ordinary
+consumers. That asymmetry is the part worth keeping, and I had it exactly backwards in
+emphasis before measuring.
+
+## 6. What still stands, and what is refused
+
+Stands: 114 (five-item) / 113 (four-item) totals, 38 unsourced, 11 title-only, 64 → **65**
+with a pointer at the full-statement layer; class-A hollowness 9.7 % of statements and
+33.6 % unsourced; the WikidataIB gate result in `gate.py`; the reach numbers in `REACH.md`.
+
+Refused, unchanged: the graph-wide count. The unbounded aggregates returned HTTP 500
+`TimeoutException`, 502 and 504, and the endpoint enforces 1 req/min during the active wdqs
+outage. The dump/RDF route used here is per-item and cannot enumerate 219 states' class-B
+population without 219 fetches; I have not built that either, and I am not presenting the
+five-item listing as if it were the class.
+
+Files: `dump/` (WDQS side, including the flawed `why.py` sentinel-counting column, kept as
+evidence) and `rdf/` + `stmt/` (entity-RDF side, corrected parser). Every table above names
+the script that printed it.
