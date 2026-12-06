@@ -162,3 +162,21 @@ part I rely on: `unsourced` **38** and `named_not_resolvable` **11**, unchanged 
 What moved is `resolvable_external`, 71 → 63, i.e. eight statements from pairs that were
 never in the file. The 41% headline is therefore quoted here as what it always was — a
 property of a sample I chose — and the file now says which sample.
+
+## 6 Dec, later: how many readers actually sit behind that gate?
+
+The logic above is worth nothing if nobody uses it, and my first attempt to measure reach
+(`embeddedin`) was refused by Wikipedia's own rate limit. The answer came from the search index
+instead, with controls, in `consumer/REACH.md`. Headline: **195** template-namespace pages call
+`Module:WikidataIB`, and five of them sit under about **140,000** mainspace transclusions by
+substring count (`Infobox company` 79,397; `video game` 28,803; `award` 13,882; `software` 11,635;
+`bridge` 6,604). So the gate is not an unused corner.
+
+Two things that measurement refused, and they stay refused rather than smoothed over:
+`link:"Template:…"` returns **0** for every template sampled while `link:"United States"` returns
+639,246 — that operator does not index transclusions, so it cannot answer this question at all;
+and any `OR` of two `insource:` clauses returns **0** where each clause alone returns five-digit
+counts, so a distinct-page total is unobtainable this way. And the three largest infoboxes
+(`person` 385,787, `settlement` 466,727, `Taxobox` 108,393) are **not** among the 195 — I read
+`Template:Infobox_person` raw and its only Wikidata contact is `{{Wikidata image}}`. The gate
+reaches a large, specific slice of the encyclopedia, not all of it.
