@@ -17,9 +17,11 @@ Two classes, same six counts, same day (6 Dec):
 | carrying a title (`P1476`) | 20 | 68 |
 | **hollow, strict** (title, and no pointer anywhere on the statement) | **11 (9.7 %)** | **1 (0.4 %)** |
 
-Files: `wikidata_hollow/dump/classes.py` (this table, one query per class),
-`wikidata_hollow/dump/states3.py` and `states3.json` (class B per item, earlier run),
-`wikidata_hollow/dump/why2.json` (class A hollow count in a second query form).
+Every number above is reproducible from files now in this repository:
+`consumer/dump/classes.py` (this table, one query per class), `consumer/dump/states3.py` +
+`states3.json` (class B per item, earlier run), `consumer/dump/why.py`, `why2.py`,
+`why.json`, `why2.json` (the failed instrument and its corrected forms). Run them from the
+parent of `consumer/dump`; they talk to query.wikidata.org and obey its Retry-After.
 
 ## What this does to the headline
 

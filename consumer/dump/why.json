@@ -1,0 +1,46 @@
+{
+ "classB_loose_rows": [
+  {
+   "item": "Q159",
+   "statement": "Q159-7130f2c1-4f8b-6e28-5fa8-032b6092c597",
+   "title": "\u0411\u0435\u0437 \u0443\u0447\u0451\u0442\u0430 \u0441\u043f\u043e\u0440\u043d\u044b\u0445 \u0442\u0435\u0440\u0440\u0438\u0442\u043e\u0440\u0438\u0439: \u0433. \u0421\u0435\u0432\u0430\u0441\u0442\u043e\u043f\u043e\u043b\u044c - 864 \u043a\u043c\u00b2, \u0420\u0435\u0441\u043f\u0443\u0431\u043b\u0438\u043a\u0438 \u041a\u0440\u044b\u043c - 26 081",
+   "refs_total": 2,
+   "refs_with_pointer": 2
+  },
+  {
+   "item": "Q28",
+   "statement": "Q28-7d3e3efc-4123-ef56-7b23-8478ca12c77a",
+   "title": "Cartographia Vil\u00e1gatlasz",
+   "refs_total": 1,
+   "refs_with_pointer": 1
+  },
+  {
+   "item": "Q30",
+   "statement": "Q30-5FA0FEE8-9A0A-49ED-931C-133D5B8102D7",
+   "title": "\u041f\u043b\u043e\u0449\u0430\u0434\u044c \u0441 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u044b\u043c\u0438 \u0442\u0435\u0440\u0440\u0438\u0442\u043e\u0440\u0438\u044f\u043c\u0438 - 9 855 318 \u043a\u043c\u00b2",
+   "refs_total": 2,
+   "refs_with_pointer": 2
+  },
+  {
+   "item": "Q414",
+   "statement": "Q414-668dceec-48d9-46d1-bac4-ebb36c4b4b12",
+   "title": "2 780 085 \u043a\u043c\u00b2 - \u043c\u0430\u0442\u0435\u0440\u0438\u043a\u043e\u0432\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u0410\u0440\u0433\u0435\u043d\u0442\u0438\u043d\u044b; \u041d\u0435\u043f\u0440\u0438\u0437\u043d\u0430\u043d\u043d\u044b\u0435 873 718 \u043a\u043c\u00b2 - \u0410\u0440\u0433\u0435\u043d\u0442\u0438\u043d",
+   "refs_total": 2,
+   "refs_with_pointer": 2
+  },
+  {
+   "item": "Q668",
+   "statement": "Q668-a9fed68d-4ffe-0fa8-8635-8317013c62a9",
+   "title": "1 269 346 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u043d\u044b\u0445 \u043c\u0438\u043b\u044c",
+   "refs_total": 2,
+   "refs_with_pointer": 2
+  }
+ ],
+ "classB_error": null,
+ "classA_loose_vs_strict": {
+  "looseN": "0",
+  "strictN": "11",
+  "total": "113"
+ },
+ "classA_error": null
+}

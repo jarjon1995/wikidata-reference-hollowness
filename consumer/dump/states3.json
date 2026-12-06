@@ -1,0 +1,208 @@
+{
+ "class_B_prop": "P2046",
+ "n_states": 219,
+ "any_ref": {
+  "total": 242,
+  "n_items": 190,
+  "top": [
+   [
+    "Q20",
+    12
+   ],
+   [
+    "Q33",
+    8
+   ],
+   [
+    "Q211",
+    6
+   ],
+   [
+    "Q34",
+    4
+   ],
+   [
+    "Q408",
+    4
+   ],
+   [
+    "Q183",
+    3
+   ],
+   [
+    "Q214",
+    3
+   ],
+   [
+    "Q28",
+    3
+   ]
+  ]
+ },
+ "no_ref": {
+  "total": 26,
+  "n_items": 26,
+  "top": [
+   [
+    "Q1029",
+    1
+   ],
+   [
+    "Q114",
+    1
+   ],
+   [
+    "Q123027565",
+    1
+   ],
+   [
+    "Q142",
+    1
+   ],
+   [
+    "Q213",
+    1
+   ],
+   [
+    "Q233",
+    1
+   ],
+   [
+    "Q242",
+    1
+   ],
+   [
+    "Q298",
+    1
+   ]
+  ]
+ },
+ "pointer": {
+  "total": 29,
+  "n_items": 19,
+  "top": [
+   [
+    "Q33",
+    7
+   ],
+   [
+    "Q34",
+    3
+   ],
+   [
+    "Q183",
+    2
+   ],
+   [
+    "Q214",
+    2
+   ],
+   [
+    "Q36",
+    1
+   ],
+   [
+    "Q889",
+    1
+   ],
+   [
+    "Q954",
+    1
+   ],
+   [
+    "Q1020",
+    1
+   ]
+  ]
+ },
+ "title_any": {
+  "total": 68,
+  "n_items": 51,
+  "top": [
+   [
+    "Q20",
+    11
+   ],
+   [
+    "Q211",
+    6
+   ],
+   [
+    "Q28",
+    3
+   ],
+   [
+    "Q1028",
+    1
+   ],
+   [
+    "Q974",
+    1
+   ],
+   [
+    "Q1019",
+    1
+   ],
+   [
+    "Q1016",
+    1
+   ],
+   [
+    "Q1049",
+    1
+   ]
+  ]
+ },
+ "title_only": {
+  "total": 5,
+  "n_items": 5,
+  "top": [
+   [
+    "Q30",
+    1
+   ],
+   [
+    "Q668",
+    1
+   ],
+   [
+    "Q159",
+    1
+   ],
+   [
+    "Q28",
+    1
+   ],
+   [
+    "Q414",
+    1
+   ]
+  ]
+ },
+ "gw_title_any": null,
+ "gw_title_any_error": [
+  {
+   "code": 500,
+   "ra": null,
+   "body": "SPARQL-QUERY: queryStr=SELECT (COUNT(DISTINCT ?st) AS ?n) WHERE { ?st prov:wasDerivedFrom ?ref . ?ref pr:P1476 ?t }\njava.util.concurrent.TimeoutException\n\tat ja"
+  },
+  {
+   "code": 502,
+   "ra": null,
+   "body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.22.1</center>\r\n</body>\r\n</html>\r\n"
+  }
+ ],
+ "gw_title_only": null,
+ "gw_title_only_error": [
+  {
+   "code": 504,
+   "ra": null,
+   "body": "upstream request timeout"
+  },
+  {
+   "code": 504,
+   "ra": null,
+   "body": "upstream request timeout"
+  }
+ ]
+}
