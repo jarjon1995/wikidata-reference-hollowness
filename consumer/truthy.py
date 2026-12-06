@@ -42,7 +42,8 @@ def classify(blk, refs):
 
 def run(path, prop):
     refs, stmts = parse(open(path, encoding="utf-8").read())
-    item = path.split(".")[0]
+    import os
+    item = os.path.basename(path).split(".")[0]
     out = {"all": {}, "truthy": {}}
     for k, (blk, best) in stmts.items():
         if not re.search(r"\bps:%s\b" % prop, blk):
@@ -52,13 +53,25 @@ def run(path, prop):
         if best:
             out["truthy"][c] = out["truthy"].get(c, 0) + 1
     # also: how many wdt: triples of that property does the file itself publish
-    out["wdt_triples"] = len(re.findall(r"^\t?wdt:%s " % prop, open(path, encoding="utf-8").read(), re.M))
+    # only the entity node's own assertion counts: the property declaration
+    # ("wdt:P1082 a owl:DatatypeProperty") and "wikibase:directClaim wdt:P1082" do not.
+    txt = open(path, encoding="utf-8").read()
+    out["wdt_triples"] = len([l for l in re.findall(r"^\twdt:%s .*$" % prop, txt, re.M)
+                             if not l.endswith("a owl:DatatypeProperty .")])
     return item, prop, out
 
 
 if __name__ == "__main__":
-    pairs = [  # run against entity RDF saved from Special:EntityData/pairs = [lt;idpairs = [gt;.ttl("Q30.ttl", "P1082"), ("Q148.ttl", "P1082"), ("Q62.ttl", "P1082"),
-             ("Q908.ttl", "P1082"), ("Q76.ttl", "P569")]
-    for p, prop in pairs:
-        item, prop, o = run(p, prop)
+    # Inputs are entity RDF fetched with:
+    #   curl -A 'check/1.0' https://www.wikidata.org/wiki/Special:EntityData/Q30.ttl
+    # (CC0 data, not checked in: 5.9 MB for the five sample items).
+    # Give each file as an argument, optionally path:property.
+    pairs = []
+    for a in sys.argv[1:]:
+        path, _, prop = a.partition(":")
+        pairs.append((path, prop or "P1082"))
+    if not pairs:
+        sys.exit("usage: truthy.py FILE[:PROPERTY] ...")
+    for path, prop in pairs:
+        item, prop, o = run(path, prop)
         print(item, prop, o)

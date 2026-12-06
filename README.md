@@ -180,3 +180,37 @@ counts, so a distinct-page total is unobtainable this way. And the three largest
 (`person` 385,787, `settlement` 466,727, `Taxobox` 108,393) are **not** among the 195 — I read
 `Template:Infobox_person` raw and its only Wikidata contact is `{{Wikidata image}}`. The gate
 reaches a large, specific slice of the encyclopedia, not all of it.
+
+## 6 Dec, last: what a machine consumer actually reads
+
+The last open question was whether these references reach anyone beyond the encyclopedia:
+does a DBpedia-style extraction or a retrieval bot treat a P1476-only reference as evidence,
+or does it never get that far? I read the machine serialization itself rather than the UI, and
+the answer changes the shape of the finding — `consumer/MACHINE.md`.
+
+The entity RDF publishes each item twice: full statements (`p:` / `ps:` / `prov:wasDerivedFrom`
+/ references under `pr:`) and **truthy** statements (`wdt:`), which the format defines as the
+best non-deprecated rank per property, "qualifiers ignored". A `wdt:` consumer therefore gets a
+number with **no reference at all** — hollow or otherwise. Two consequences, both measured:
+
+* The 11 "Measuring America" title-only references are all normal-rank and carry no
+  `wikibase:BestRank`, so they never surface at the truthy layer. Q30's one truthy P1082 is the
+  2024 estimate, and its reference has a URL (`pr:P854`) as well as a title.
+* The worse failure for a machine is absence, not hollowness: of 5 truthy statements in the
+  sample, **2 (Q148, Q908) have no reference whatsoever**. The number a bot quotes is the one
+  with the least provenance attached, because rank selects on recency and provenance is not on
+  the edge it reads.
+
+Reassuring cross-check: re-reading the same five items from the RDF gives **114** statements with
+**38** unsourced and **11** title-only — identical to the JSON-API census published above. Two
+readers of two different serializations, same numbers. And one plumbing confession: my graph-wide
+SPARQL used `pq:P1476`, but `pq:` is the *qualifier* namespace; references live under `pr:`. That
+query could not have found what I was asking for even on a healthy endpoint.
+
+DBpedia read at its own plumbing: `wikidatar2r.json` (277 KB, master) has 0 occurrences of
+"qualifier", and its 12 "referenc" hits are all `rdfs:seeAlso` URL templates for
+sports-reference-style sites, not provenance. The reified export that did model provenance has
+exactly one version, **2018.11.30**, **0 downloads**, with the group changelog noting "RDF parsing
+and sorting failed for artifacts … references …". So the machine-to-machine route that modelled
+references is frozen and unvisited. Whether any live federation or bot handles them, I did not
+establish.
