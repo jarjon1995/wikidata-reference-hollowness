@@ -11,7 +11,8 @@ making too many requests"), so this file answers it with the search index instea
 
 | measurement | value | what the operator actually counts |
 |---|---|---|
-| template-namespace pages containing `invoke:WikidataIB` | **195** (all 195 are `Template:`, 0 `Module:`) | textual occurrence in that namespace, an upper bound on calling wrappers |
+| pages in the **Template** namespace (`srnamespace=10`) containing `invoke:WikidataIB` | **195**, all titled `Template:…` | textual occurrence in that namespace only; the Module namespace (`828`) was **not** queried, so this is not "all pages that call it" |
+| same search in the **Module** namespace (`srnamespace=828`) | **5** — `Module:WikidataIB`, its `/sandbox` and `/doc`, plus `Module:String2/doc` and `Module:UnitPlural/doc` | the callers are templates, not other modules: the module is called from `Template:` pages, and the five hits are itself and documentation |
 | `Template:Infobox company` in mainspace (`insource:"{{Infobox company"`) | 79,397 | wikitext substring, i.e. a transclusion plus any literal mention |
 | `Template:Infobox award` | 13,882 | as above |
 | `Template:Infobox video game` | 28,803 | as above |
