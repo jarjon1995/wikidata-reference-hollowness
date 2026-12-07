@@ -147,3 +147,50 @@ the script that printed it.
   superseded by `fixed2.py`.
 * `reach.py` / `reach2.py` / `reach3.py` — do not parse reference structure at all (search
   counts only), so nothing to correct there.
+
+## 8. How many references a statement carries, by claim type (7 Dec)
+
+Script: `audit_slots.py` (this directory; output `audit_slots.json`). It parses every
+statement block twice in the same run — with the old first-id regex and with a
+whole-block `wdref:` scan — and prints the invariants beside the numbers, so the
+truncation is visible as an arithmetic identity rather than as a hunch:
+
+    first_only.ref_slots == with_refs        true  <- this equality IS the bug
+    full_slots.ref_slots  > with_refs        true  <- some statement has >1 reference
+
+Sample A (Q30, Q148, Q62, Q908; P1082 population): 113 statements, 75 with references,
+**79 reference slots**, 4 statements with more than one reference (3.5 %).
+Sample B (the five listed class-B items; P2046 area): 8 statements, 8 with references,
+**12 reference slots**, 4 statements with more than one (50 %).
+
+The composition is the finding, read reference-by-reference:
+
+| | statements with >1 reference | what those pairs are |
+|---|---|---|
+| class A, P1082 | 4 of 113 | **pointer + pointer** in all four (Q30 ×2, Q62, Q908) |
+| class B, P2046 | 4 of 8 | **title-only + pointer** in all four (Q159, Q30, Q414, Q668) |
+
+(The Q76 P569 statement is a different animal and kept out of both ratios: 13 references,
+one without a pointer and twelve with.)
+
+So the two claim types differ in more than whether a pointer exists — they differ in
+reference *redundancy*, and in what redundancy means:
+
+* In class A a second reference is always another openable source. A statement carrying
+  two references there has two pointers. Consequently none of the 11 hollow population
+  values is a redundant extra: each title-only reference is the only thing on the
+  statement, which is now shown from the slot listing and not only inferred from the
+  strict-vs-loose equality (11 = 11).
+* In class B half the statements are double-referenced, and every one of those pairs is
+  one hollow plus one openable. The area data is habitually cited twice, once lazily.
+
+That sharpens the entry's headline rather than changing it: "hollow = the title-only
+reference is the sole support" is class A 11 of 11 and class B 1 of 5, and the reason the
+class-B number is small is now measured — half its statements carry a second, openable
+reference, and the one that does not (Q28, one reference, title-only) is DeprecatedRank.
+
+Size of my own defect, for the record: across the five sample-A files the first-id parser
+saw 76 reference slots where 92 exist (17 % of slots unseen); the only class that moved in
+the published table was Q76/P569, `other` 1 → `pointer` 0, because 12 of its 13 references
+were invisible. The totals 114 / 38 / 11 are unaffected, exactly as the 6 Dec correction
+said — and now the reason is a count, not a claim.
