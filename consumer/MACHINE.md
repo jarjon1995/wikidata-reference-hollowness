@@ -40,8 +40,8 @@ useful. The reference namespace is `pr:`.
 | Q62 | P1082 | 32 | 11 | 0 | 21 | 1 | pointer |
 | Q908 | P1082 | 13 | 4 | 0 | 9 | 1 | **no reference** |
 | Q76 | P569 | 1 | 1 | 0 | 0 | 1 | pointer |
-| **sum (corrected 6 Dec, see PARSER.md)** | | **114** | **65** | **11** | **38** | **5** | 3 pointer / 2 none |
-| **sum** | | **114** | **64** | **11** | **38** | **5** | 3 pointer / 2 none |
+| **sum (corrected 6 Dec, see PARSER.md; re-derived 7 Dec by `audit_slots.py`)** | | **114** | **65** | **11** | **38** | **5** | 3 pointer / 2 none |
+| ~~sum, as first published~~ | | ~~114~~ | ~~64~~ | ~~11~~ | ~~38~~ | ~~5~~ | ~~3 pointer / 2 none~~ |
 
 > **Correction, 6 Dec ~11:45 (see `PARSER.md`).** The row above for Q76 and the pointer sum
 > of 64 were produced by a reference parser that read only the **first** `prov:wasDerivedFrom`
@@ -90,3 +90,8 @@ separately. Two independent readers of two different Wikidata serializations, sa
 
 Five items, two properties, one day. The layer structure (truthy = value only) is a
 property of the format and holds for any item; the counts belong to this sample.
+
+Reference slots behind that table, measured 7 Dec (`audit_slots.py`): 92 `wdref:` nodes
+attach to the 114 statements, of which 76 statements carry at least one; 5 statements carry
+more than one, and Q76/P569 alone accounts for 13 of the 92. The first-id parser saw 76
+slots, i.e. 17 % of the reference nodes were invisible to it.
